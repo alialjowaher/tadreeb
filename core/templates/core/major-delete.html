@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <div class="card">
+        <div class="card-header">
+            Delete Major :  <strong> {{ major.name }} | {{ major.department }}</strong>
+        </div>
+        <div class="card-body">
+            <form class="form-control" action="{% url 'core:major-delete' pk=major.id %}" method="post">
+                {% csrf_token %}
+                <h4 class="text-danger">Are you sure you want to delete {{ major.name }}
+                    | {{ major.required_credits }} </h4>
+                <button type="submit" class="btn btn-danger">Yes</button>
+                <a href="{% url "core:majors-list" %}">Return to list</a>
+            </form>
+
+        </div>
+    </div>
+
+
+{% endblock %}

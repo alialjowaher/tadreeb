@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <div class="card">
+        <div class="card-header">
+            Delete Course
+        </div>
+        <div class="card-body">
+            <form class="form-control" action="{% url 'core:course-delete' pk=course.id %}" method="post">
+                {% csrf_token %}
+                <h4 class="text-danger">Are you sure you want to delete {{ course.title }}
+                    | {{ course.course_code }} </h4>
+                <button type="submit" class="btn btn-danger">Yes</button>
+                <a href="{% url "core:courses-list" %}">Return to list</a>
+            </form>
+
+        </div>
+    </div>
+
+
+{% endblock %}

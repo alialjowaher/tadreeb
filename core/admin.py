@@ -30,7 +30,7 @@ class EnrolledStudentsInline(admin.TabularInline):
 
 
 class AdminCourse(admin.ModelAdmin):
-    list_display = ['title','course_code','department','credits']
+    list_display = ['id','title','course_code','department','credits']
     list_filter = ['course_code','department']
     search_fields = ['title','course_code']
     inlines = [EnrolledStudentsInline]

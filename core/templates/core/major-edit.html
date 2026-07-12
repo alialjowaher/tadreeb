@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <div class="card">
+        <div class="card-header">
+            Edit Major  : <strong class="text-primary"> {{ major.name }}</strong>
+        </div>
+        <div class="card-body">
+            <form class="form-control" action="{% url 'core:major-update' pk=major.id %}" method="post">
+                {% csrf_token %}
+                {{ form }}
+                <button type="submit" class="btn btn-primary">Update </button>
+            </form>
+
+        </div>
+    </div>
+
+
+{% endblock %}

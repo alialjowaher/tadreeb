@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <div class="card">
+        <div class="card-header">
+            Major list
+            <span class="float-end"><a class="btn btn-primary" href="{% url "core:major-add" %}">Add</a> </span>
+        </div>
+        {% for major in majors %}
+
+            <div class="card border-secondary">
+            <div class="col-12 offset-1">
+                <div class="row">
+                    <div class="col-1">{{ major.name }}</div>
+                    <div class="col-1">{{ major.required_credits }}</div>
+                    <div class="col-1">{{ major.required_credits }}</div>
+                    <div class="col-1">{{ major.department }}</div>
+                    <div class="col-1">{{ major.is_active }}</div>
+                    <div class="col-1"><a class="btn btn-secondary" href="{% url 'core:major-update' pk=major.id %}">Edit</a> </div>
+                    <div class="col-1"><a class="btn btn-danger" href="{% url 'core:major-delete' pk=major.id %}">Delete</a> </div>
+                </div>
+            </div>
+        {% endfor %}
+
+
+        </div>
+    </div>
+
+{% endblock %}

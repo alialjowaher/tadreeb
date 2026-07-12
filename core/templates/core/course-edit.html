@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <div class="card">
+        <div class="card-header">
+            Edit Course
+        </div>
+        <div class="card-body">
+            <form class="form-control" action="{% url 'core:course-edit' pk=course.id %}" method="post">
+                {% csrf_token %}
+                {{ form }}
+                <input type="submit" value="Update">
+            </form>
+
+        </div>
+    </div>
+
+
+{% endblock %}

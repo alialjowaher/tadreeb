@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <div class="card">
+        <div class="card-header">
+            Course <strong>{{ course.title }}| Code : {{ course.course_code }}, # of students: {{ course.enrolled_students.count }}</strong>
+            <br>
+            <small>{{ course.department }}</small>, <small>{{ course.credits }}</small>
+        </div>
+
+        {#<div class="col-1"><a class="btn btn-secondary" href="{% url 'core:course-edit' pk=course.id %}">Edit</a> </div>#}
+        {#                    <div class="col-1"><a class="btn btn-danger" href="{% url 'core:course-delete' pk=course.id %}">Delete</a> </div>#}
+        <div class="card border-secondary">
+            <div class="col-12 offset-1">
+                {% for student in course.enrolled_students.all %}
+                    <div class="row">
+                        <strong>{{ student.user }} | {{ student.student_id }}</strong> <span
+                                class="text-secondary">{{ student.major }}</span>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+
+        </div>
+    </div>
+
+{% endblock %}

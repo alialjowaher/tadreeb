@@ -10,11 +10,13 @@
             <div class="card border-secondary">
             <div class="col-12 offset-1">
                 <div class="row">
-                    <div class="col-2">{{ course.course_code }}</div>
-                    <div class="col-4">{{ course.title }}</div>
-                    <div class="col-4">{{ course.department }}</div>
-                    <div class="col-2">{{ course.credits }}</div>
-
+                    <div class="col-1"><a href="{% url 'core:course-detail' pk=course.id %}">{{ course.course_code }}</a></div>
+                    <div class="col-3">{{ course.title }} <small>({{ course.enrolled_students.count }})</small> </div>
+                    <div class="col-3">{{ course.department }}</div>
+                    <div class="col-1">{{ course.credits }}</div>
+                    <div class="col-1"><a class="btn btn-secondary" href="{% url 'core:course-detail' pk=course.id %}">View</a> </div>
+                    <div class="col-1"><a class="btn btn-secondary" href="{% url 'core:course-edit' pk=course.id %}">Edit</a> </div>
+                    <div class="col-1"><a class="btn btn-danger" href="{% url 'core:course-delete' pk=course.id %}">Delete</a> </div>
                 </div>
             </div>
         {% endfor %}
